@@ -65,7 +65,6 @@ export const company = {
     url: 'https://shivantra.com/?utm_source=solaris360.com&utm_medium=referral&utm_campaign=client_footer',
   },
 
-  ga4: 'G-QPCP96RNWK',
   // canonical host - matches the GitHub Pages custom domain (public/CNAME); www redirects here
   domain: 'https://solaris360.com',
 } as const
