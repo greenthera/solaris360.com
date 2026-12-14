@@ -90,10 +90,30 @@ const REDIRECTS = {
   'product-category/solar-lights/street-lights': '/',
   'product-category/solar-lights/torch': '/',
   'product-category/e-cycle': '/',
+
+  // old pages still in Google's index (Search Console "Indexed pages") -> closest page
+  news: '/',
+  blog: '/',
+  'stability-certificate': '/epc-services/',
+  'shadow-analysis': '/epc-services/',
+  'product-tag/solar-sprinkler': '/epc-services/',
+  'product-tag/street-light': '/',
+  'product-category/cleaning-system-products': '/epc-services/',
+  'product-category/cleaning-system-products/nano-coating': '/epc-services/',
+  'product-category/cleaning-system-products/submersible-pump': '/epc-services/',
+  'product-category/cleaning-system-products/sprinkler-set': '/epc-services/',
+  'product/all-in-one-solar-street-light-set-without-poll': '/',
+  'product/e-cycle-hero-lectro': '/',
+  'product/singlephase-inv': '/solar-pv-system/',
+  'product/common-solar-plant-insurance': '/warranty/',
+  'product-category/plant-insurance': '/warranty/',
+  'product-category/solar-lights/lantern': '/',
 }
 for (const [oldPath, page] of Object.entries(REDIRECTS)) {
   const dest = BASE + page.slice(1)
   const dir = join(DIST, oldPath)
+  // never replace a real page with a redirect
+  if (existsSync(join(dir, 'index.html'))) throw new Error(`Redirect would overwrite a real page: /${oldPath}/`)
   mkdirSync(dir, { recursive: true })
   writeFileSync(
     join(dir, 'index.html'),
