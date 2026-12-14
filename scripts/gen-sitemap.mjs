@@ -72,6 +72,24 @@ const REDIRECTS = {
   'return-cancellation-policy': '/returns/',
   'shipping-transportation-policy': '/shipping/',
   Home: '/', // old homepage URL (case-sensitive on GitHub Pages)
+
+  // old WooCommerce shop URLs reported as 404 in Search Console -> closest page
+  shop: '/',
+  'product/vikram-72-cells-poly-si-pv-module': '/solar-pv-system/',
+  'product/solar-pv-module-144-cells-monocrystalline-monofacial-half-cut-monoperc-monogap': '/solar-pv-system/',
+  'product-category/pv-module': '/solar-pv-system/',
+  'product/three-phase-inverter': '/solar-pv-system/',
+  'product-category/inverter': '/solar-pv-system/',
+  'product/solar-cleaning-sprinkler-system': '/epc-services/',
+  'product/3-in-1-solar-cleaning-mop-3': '/epc-services/',
+  'product/frontier-digital-timer-programmable-time-switch-with-lcd-4-pin': '/epc-services/',
+  'product-category/cleaning-system-products/timer': '/epc-services/',
+  'product-category/cleaning-system-products/brush-only': '/epc-services/',
+  'product/common-solar-plant-insurance/feed': '/warranty/',
+  'product-category/solar-lights': '/',
+  'product-category/solar-lights/street-lights': '/',
+  'product-category/solar-lights/torch': '/',
+  'product-category/e-cycle': '/',
 }
 for (const [oldPath, page] of Object.entries(REDIRECTS)) {
   const dest = BASE + page.slice(1)
