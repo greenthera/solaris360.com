@@ -71,6 +71,7 @@ const REDIRECTS = {
   'terms-and-conditions': '/terms/',
   'return-cancellation-policy': '/returns/',
   'shipping-transportation-policy': '/shipping/',
+  Home: '/', // old homepage URL (case-sensitive on GitHub Pages)
 }
 for (const [oldPath, page] of Object.entries(REDIRECTS)) {
   const dest = BASE + page.slice(1)
